@@ -254,7 +254,7 @@ blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(
   <h1>本番でいきなり kill -9 してはいけない理由</h1>
   <p class="lead">止まらないプロセスに kill -9 を打てば、たいてい止まります。<br>それなのに、本番でいきなり kill -9 してはいけないと言われるのはなぜか。ふつうの kill と何が違うのか。<br>次に読む資料: Linux man-pages「signal(7)」（Signal dispositions と Standard signals の節） <a href="https://man7.org/linux/man-pages/man7/signal.7.html">https://man7.org/linux/man-pages/man7/signal.7.html</a></p>
   <p class="lead">X: <a href="https://x.com/muscle_coding">https://x.com/muscle_coding</a><br>note: <a href="https://note.com/tomada">https://note.com/tomada</a></p>
-  <p class="meta"><span>資料 35 件</span><span><a href="https://youtu.be/WM1XZeZirkM">YouTube で動画を見る</a></span></p>
+  <p class="meta"><span>資料 47 件</span><!-- video-link --></p>
 </header>
 
 <div class="flow">
@@ -270,9 +270,15 @@ blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(
       <li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/signal.h.html">IEEE Std 1003.1-2024（POSIX.1-2024）「signal.h」</a></li>
       <li><a href="https://man7.org/linux/man-pages/man1/kill.1.html">util-linux「kill(1)」</a></li>
       <li><a href="https://docs.python.org/3.14/library/functions.html">Python 3.14 の文書「Built-in Functions」open()</a></li>
+      <li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/fopen.html">IEEE Std 1003.1-2024（POSIX.1-2024）「fopen — open a stream」</a></li>
+      <li><a href="https://sourceware.org/glibc/manual/latest/html_node/Flushing-Buffers.html">The GNU C Library Reference Manual（glibc 2.44）「12.20.2 Flushing Buffers」</a></li>
+      <li><a href="https://pkg.go.dev/bufio@go1.27.5">Go の標準ライブラリの文書「bufio」（go1.27.5）</a></li>
       <li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/_exit.html">IEEE Std 1003.1-2024（POSIX.1-2024）「_Exit, _exit — terminate a process」</a></li>
       <li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/write.html">IEEE Std 1003.1-2024（POSIX.1-2024）「write, pwrite — write on a file」</a></li>
       <li><a href="https://www.postgresql.org/docs/19/server-shutdown.html">PostgreSQL 19 の文書「18.5. Shutting Down the Server」</a></li>
+      <li><a href="https://www.postgresql.org/docs/19/runtime-config-resource.html">PostgreSQL 19 の文書「19.4. Resource Consumption」19.4.1. Memory（shared_buffers）</a></li>
+      <li><a href="https://raw.githubusercontent.com/postgres/postgres/REL_19_0/src/backend/storage/buffer/README">PostgreSQL のソースコード（PostgreSQL 19.0、タグ REL_19_0）src/backend/storage/buffer/README</a></li>
+      <li><a href="https://raw.githubusercontent.com/postgres/postgres/REL_19_0/src/backend/storage/lmgr/README">PostgreSQL のソースコード（PostgreSQL 19.0、タグ REL_19_0）src/backend/storage/lmgr/README</a></li>
       <li><a href="https://raw.githubusercontent.com/postgres/postgres/REL_19_0/src/backend/postmaster/postmaster.c">PostgreSQL のソースコード（PostgreSQL 19.0、タグ REL_19_0）src/backend/postmaster/postmaster.c</a></li>
       <li><a href="https://www.postgresql.org/docs/19/app-postgres.html">PostgreSQL 19 の文書「postgres」</a></li>
       <li><a href="https://www.postgresql.org/docs/19/runtime-config-error-handling.html">PostgreSQL 19 の文書「19.14. Error Handling」restart_after_crash</a></li>
@@ -281,14 +287,6 @@ blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(
       <li><a href="https://www.postgresql.org/docs/19/wal-async-commit.html">PostgreSQL 19 の文書「28.4. Asynchronous Commit」</a></li>
       <li><a href="https://www.postgresql.org/docs/19/runtime-config-wal.html">PostgreSQL 19 の文書「19.5. Write Ahead Log」synchronous_commit</a></li>
       <li><a href="https://raw.githubusercontent.com/postgres/postgres/REL_19_0/src/backend/tcop/postgres.c">PostgreSQL のソースコード（PostgreSQL 19.0、タグ REL_19_0）src/backend/tcop/postgres.c</a></li>
-      <li><a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/">Kubernetes の文書「Termination of Pods」</a></li>
-      <li><a href="https://docs.docker.com/reference/cli/docker/container/stop/">Docker の文書「docker container stop」</a></li>
-      <li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html">systemd の文書「systemd.kill(5)」（systemd 262）</a></li>
-      <li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html">systemd の文書「systemd.service(5)」（systemd 262）</a></li>
-      <li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html">systemd の文書「systemd-system.conf(5)」（systemd 262）</a></li>
-      <li><a href="https://docs.python.org/3.14/library/atexit.html">Python 3.14 の文書「atexit — Exit handlers」</a></li>
-      <li><a href="https://docs.python.org/3.14/library/signal.html">Python 3.14 の文書「signal — Set handlers for asynchronous events」</a></li>
-      <li><a href="https://docs.docker.com/reference/cli/docker/container/run/">Docker の文書「docker container run」</a></li>
       <li><a href="https://www.tuhs.org/cgi-bin/utree.pl?file=V6/usr/man/man0/intro">UNIX Programmer's Manual 第6版（1975年5月）表紙と序文（The Unix Heritage Society の保存庫）</a></li>
       <li><a href="https://www.tuhs.org/cgi-bin/utree.pl?file=V6/usr/man/man1/kill.1">UNIX Programmer's Manual 第6版（1975年5月）kill(I)（The Unix Heritage Society の保存庫）</a></li>
       <li><a href="https://www.tuhs.org/cgi-bin/utree.pl?file=V6/usr/man/man2/signal.2">UNIX Programmer's Manual 第6版（1975年5月）signal(II)（The Unix Heritage Society の保存庫）</a></li>
@@ -297,6 +295,20 @@ blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(
       <li><a href="https://www.tuhs.org/cgi-bin/utree.pl?file=V7/usr/man/man2/signal.2">UNIX Programmer's Manual 第7版（1979年1月）signal(2)（The Unix Heritage Society の保存庫）</a></li>
       <li><a href="https://man.freebsd.org/cgi/man.cgi?query=kill&amp;sektion=1">FreeBSD 15.1 の説明書「kill(1)」HISTORY</a></li>
       <li><a href="https://man.freebsd.org/cgi/man.cgi?query=signal&amp;sektion=3">FreeBSD 15.1 の説明書「signal(3)」HISTORY</a></li>
+      <li><a href="https://pkg.go.dev/net/http@go1.27.5">Go の標準ライブラリの文書「net/http」（go1.27.5）</a></li>
+      <li><a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/">Kubernetes の文書「Termination of Pods」</a></li>
+      <li><a href="https://docs.docker.com/reference/cli/docker/container/stop/">Docker の文書「docker container stop」</a></li>
+      <li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html">systemd の文書「systemd.kill(5)」（systemd 262）</a></li>
+      <li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html">systemd の文書「systemd.service(5)」（systemd 262）</a></li>
+      <li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html">systemd の文書「systemd-system.conf(5)」（systemd 262）</a></li>
+      <li><a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap02.html">IEEE Std 1003.1-2024（POSIX.1-2024）System Interfaces「2.4.3 Signal Actions」</a></li>
+      <li><a href="https://docs.python.org/3.14/library/atexit.html">Python 3.14 の文書「atexit — Exit handlers」</a></li>
+      <li><a href="https://docs.python.org/3.14/library/signal.html">Python 3.14 の文書「signal — Set handlers for asynchronous events」</a></li>
+      <li><a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/">Docker の文書「What is a container?」</a></li>
+      <li><a href="https://docs.docker.com/engine/containers/multi-service_container/">Docker の文書「Run multiple processes in a container」</a></li>
+      <li><a href="https://docs.docker.com/reference/cli/docker/container/run/">Docker の文書「docker container run」</a></li>
+      <li><a href="https://docs.docker.com/reference/dockerfile/">Docker の文書「Dockerfile reference」の ENTRYPOINT</a></li>
+      <li><a href="https://man7.org/linux/man-pages/man7/pid_namespaces.7.html">Linux man-pages「pid_namespaces(7)」（man-pages 6.19）</a></li>
     </ol>
   </section>
 
