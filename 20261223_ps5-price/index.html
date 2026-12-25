@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<title>PS5が6年前より4万円高い。昔のゲーム機は安くなったのに、なぜ？｜出典・参考資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 出典：デジタル庁デザインシステム https://design.digital.go.jp/dads/ （@digital-go-jp/design-tokens 2.0.1, MIT。役割の割り当て・ダークの段階・読み物の寸法は独自に編集） */
+/* ---------- tokens: light (ratios against --bg #FFFFFF; text >= 4.5:1 at every size, inks also on their tint) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;            /* white — --ds-paper */
+  --surface:#F2F2F2;       /* solid-gray-50 — --ds-surface */
+  --text:#1A1A1A;          /* solid-gray-900 17.40 — --ds-ink */
+  --text-muted:#4D4D4D;    /* solid-gray-700 8.45, on surface 7.55 — --ds-ink-2 */
+  --text-subtle:#666666;   /* solid-gray-600 5.74, on surface 5.13 */
+  --line:#CCCCCC;          /* solid-gray-200 — --ds-rule, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.00, on surface 3.58 */
+  --cat-1:#0031D8; --cat-1-bg:#E8F1FE;  /* blue-800 8.64 (--ds-accent), on blue-50 7.59 */
+  --cat-2:#115A36; --cat-2-bg:#E6F5EC;  /* green-900 8.27, on green-50 7.34 */
+  --cat-3:#6E5600; --cat-3-bg:#FBF5E0;  /* yellow-1100 7.01, on yellow-50 6.43 */
+  --cat-4:#8B008B; --cat-4-bg:#F3E5F4;  /* magenta-900 8.50, on magenta-50 7.01 */
+  --caution:#AC3E00; --caution-bg:#FFEEE2; /* orange-900 6.10, on orange-50 5.40 (--ds-warn orange-800 is 4.29 there) */
+  --accent:var(--cat-1); --accent-bg:var(--cat-1-bg);
+
+  /* DADS: Noto Sans JP in 400/700 for Japanese and English alike; local Noto Sans CJK JP / Hiragino as fallback */
+  --font-body:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","Noto Sans Mono","SF Mono",Menlo,Consolas,monospace;
+  /* DADS type steps: 14 floor, 16/17 body, 18 lead, 20/22 h3, 28/32 h2, 36/45 h1 (larger steps from 768px) */
+  --fs-caption:.875rem; --fs-small:.875rem; --fs-body:1.0625rem; --fs-lead:1.125rem;
+  --fs-h3:1.25rem; --fs-h2:1.75rem; --fs-h1:2.25rem;
+  --lh-body:1.75; --lh-tight:1.4; --flow:16px;
+  /* DADS 8px spacing base; radii are DADS --border-radius-8 / -4, for code and focus only */
+  --measure:40rem; --section-gap:64px; --radius:8px; --radius-sm:4px; --fig-max:460px;
+}
+/* ---------- tokens: dark (DADS primitives; ratios against --bg #1A1A1A, inks also on their tint) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1A1A; --surface:#333333;
+    --text:#F2F2F2; --text-muted:#CCCCCC; --text-subtle:#B3B3B3;
+    --line:#4D4D4D; --line-strong:#7F7F7F;
+    --cat-1:#9DB7F9; --cat-1-bg:#000060;
+    --cat-2:#71C598; --cat-2-bg:#032213;
+    --cat-3:#EBB700; --cat-3-bg:#604B00;
+    --cat-4:#FF8EFF; --cat-4-bg:#3B003B;
+    --caution:#FFA66D; --caution-bg:#541E00;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1A1A;            /* solid-gray-900 */
+  --surface:#333333;       /* solid-gray-800 */
+  --text:#F2F2F2;          /* solid-gray-50 15.55, on surface 11.29 */
+  --text-muted:#CCCCCC;    /* solid-gray-200 10.84, on surface 7.87 */
+  --text-subtle:#B3B3B3;   /* solid-gray-300 8.30, on surface 6.03 */
+  --line:#4D4D4D;          /* solid-gray-700 2.06, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.35, on surface 3.16 */
+  --cat-1:#9DB7F9; --cat-1-bg:#000060;  /* blue-300 8.76, on blue-1200 9.05 */
+  --cat-2:#71C598; --cat-2-bg:#032213;  /* green-300 8.41, on green-1200 8.17 */
+  --cat-3:#EBB700; --cat-3-bg:#604B00;  /* yellow-500 9.37, on yellow-1200 4.52 */
+  --cat-4:#FF8EFF; --cat-4-bg:#3B003B;  /* magenta-300 8.76, on magenta-1200 8.46 */
+  --caution:#FFA66D; --caution-bg:#541E00; /* orange-300 9.06, on orange-1200 6.99 */
+}
+:root[data-theme="light"]{color-scheme:light}
+/* page accent: pick one category per page */
+.acc-1{--accent:var(--cat-1);--accent-bg:var(--cat-1-bg)}
+.acc-2{--accent:var(--cat-2);--accent-bg:var(--cat-2-bg)}
+.acc-3{--accent:var(--cat-3);--accent-bg:var(--cat-3-bg)}
+.acc-4{--accent:var(--cat-4);--accent-bg:var(--cat-4-bg)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 16px;background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:var(--fs-body);line-height:var(--lh-body);line-break:strict;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+:lang(en){--lh-body:1.7;--lh-tight:1.3;--measure:38rem}
+.page{max-width:var(--measure);margin:0 auto;padding-block:40px 96px;counter-reset:fig}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance;margin:0;font-weight:700;font-feature-settings:"palt"}
+:lang(ja) :is(h1,h2,h3,.lead,figcaption){word-break:auto-phrase}
+h1{font-size:var(--fs-h1);letter-spacing:.01em}
+h2{font-size:var(--fs-h2);scroll-margin-top:24px}
+h3{font-size:var(--fs-h3);scroll-margin-top:24px}
+p,ul,ol,dl,figure,table,pre,blockquote{margin:0}
+p{text-wrap:pretty}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:8px}
+li::marker{color:var(--text-subtle)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+strong{font-weight:700}
+small,.small{font-size:var(--fs-small)}
+/* inline code follows its context size but never drops under the 14px floor */
+code,kbd{font-family:var(--font-mono);font-size:max(.875em,var(--fs-small));background:var(--surface);border-radius:var(--radius-sm);padding:.1em .35em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- vertical flow ---------- */
+.page-head>*+*,section>*+*,.flow>*+*{margin-top:var(--flow)}
+.flow>*+section,.flow>section+*{margin-top:var(--section-gap)}
+section>h2+*{margin-top:16px}
+section>*+h3{margin-top:32px}
+section>h3+*{margin-top:8px}
+section>*+.fig,section>.fig+*,section>*+.tbl,section>.tbl+*{margin-top:32px}
+
+/* ---------- page head ---------- */
+.page-head{padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:0 16px}
+.kicker b{color:var(--accent)}
+.lead{font-size:var(--fs-lead);color:var(--text-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:.02em}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:.12em}
+.flow{margin-top:40px}
+
+/* ---------- section number ---------- */
+h2 .no{display:block;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* ---------- toc (この章で分かること) ---------- */
+.toc{border-block:1px solid var(--line);padding-block:16px}
+.toc .label,.aside .label,.summary .label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em}
+.toc .label{color:var(--accent);margin-bottom:8px}
+.toc ul,.toc ol{margin:0}
+
+/* ---------- asides ---------- */
+/* asides are not interactive: square corners (DADS radii stay on code and focus) */
+.aside{padding:16px 24px;font-size:1rem;display:grid;gap:8px}
+.note{background:var(--surface)}
+.note .label{color:var(--text-muted)}
+.analogy{background:var(--accent-bg)}
+.analogy .label{color:var(--accent)}
+.caution{background:var(--caution-bg);box-shadow:inset 3px 0 0 var(--caution)}
+.caution .label{color:var(--caution)}
+.aside-quiet{border:1px dashed var(--line-strong)}
+.aside-quiet .label{color:var(--text-muted)}
+.tag{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;border:1px solid var(--line-strong);padding:0 .4em;margin-right:.4em;white-space:nowrap}
+
+/* ---------- figures ---------- */
+.fig{counter-increment:fig;display:grid;gap:16px}
+.fig svg{display:block;width:100%;max-width:var(--fig-max);height:auto;margin-inline:auto;overflow:visible}
+.fig.is-wide svg{max-width:100%}
+.fig figcaption{font-size:var(--fs-small);color:var(--text-muted);line-height:1.75;text-wrap:pretty}
+.fig figcaption::before{content:"図" counter(fig) "　";font-weight:700;color:var(--text)}
+:lang(en) .fig figcaption::before{content:"Fig. " counter(fig) "  "}
+.only-wide{display:none!important}
+@media (min-width:600px){.only-wide{display:block!important}.only-narrow{display:none!important}}
+/* svg vocabulary: text */
+.fig svg text{font-family:var(--font-body);font-size:16px;fill:var(--text)}
+.fig svg .t-sm{font-size:14px;fill:var(--text-muted)}
+.fig svg .t-hd{font-size:17px;font-weight:700}
+.fig svg .t-acc{fill:var(--accent)}
+.fig svg .t-c1{fill:var(--cat-1)} .fig svg .t-c2{fill:var(--cat-2)} .fig svg .t-c3{fill:var(--cat-3)} .fig svg .t-c4{fill:var(--cat-4)}
+/* svg vocabulary: shapes */
+.fig svg .node{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.fig svg .node-soft{fill:var(--surface);stroke:none}
+.fig svg .node-plan{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:5 4}
+.fig svg .node-acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.75}
+.fig svg .node-c1{fill:var(--cat-1-bg);stroke:var(--cat-1);stroke-width:1.5}
+.fig svg .node-c2{fill:var(--cat-2-bg);stroke:var(--cat-2);stroke-width:1.5}
+.fig svg .node-c3{fill:var(--cat-3-bg);stroke:var(--cat-3);stroke-width:1.5}
+.fig svg .node-c4{fill:var(--cat-4-bg);stroke:var(--cat-4);stroke-width:1.5}
+.fig svg .zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.fig svg .zone-soft{fill:var(--surface);stroke:none}
+.fig svg .bar{fill:var(--line-strong)}
+.fig svg .bar-acc{fill:var(--accent)}
+.fig svg .dot{fill:var(--text-muted)}
+.fig svg .f-acc{fill:var(--accent)}
+.fig svg .f-c1{fill:var(--cat-1)} .fig svg .f-c2{fill:var(--cat-2)} .fig svg .f-c3{fill:var(--cat-3)} .fig svg .f-c4{fill:var(--cat-4)}
+/* svg vocabulary: lines (arrowheads come from the shared #arw / #arw-acc markers) */
+.fig svg .ln{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+.fig svg .ln-acc{fill:none;stroke:var(--accent);stroke-width:2}
+.fig svg .ln-dash{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.fig svg .ln-base{fill:none;stroke:var(--text);stroke-width:1.5}
+.ah{fill:var(--text-muted)} .ah-acc{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border-block:1.5px solid var(--text)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0}
+th{font-size:var(--fs-caption);font-weight:700;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--line-strong)}
+td{border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th:last-child,td:last-child{padding-right:0}
+td.key{font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- terms, steps, code ---------- */
+dl.terms{display:grid;gap:0}
+dl.terms dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+dl.terms dt:first-child{border-top:0;padding-top:0}
+dl.terms dd{margin:0 0 16px;color:var(--text-muted);font-size:1rem}
+ol.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.5em;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.2em;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-small);
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.75em;height:1.75em;display:grid;place-items:center;line-height:1}
+pre{white-space:pre;background:var(--surface);border-radius:var(--radius);padding:16px;overflow-x:auto;font-size:var(--fs-small);line-height:1.7}
+pre code{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:inherit;white-space:pre}
+blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(--text-muted)}
+
+/* ---------- dialogue (mentor on the left, learner on the right) ---------- */
+.dialog{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.line .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-small);font-weight:700;line-height:1;letter-spacing:0}
+/* bubbles are not interactive: square, the side and the tint say who speaks */
+.line .say{justify-self:start;max-width:34rem;padding:8px 16px;display:grid;gap:8px}
+.line .say>p{margin:0}
+.line.mentor .who{background:var(--accent);color:var(--bg)}
+.line.mentor .say{background:var(--accent-bg)}
+.line.learner{grid-template-columns:minmax(0,1fr) 32px}
+.line.learner .who{grid-column:2;grid-row:1;border:1.5px solid var(--line-strong);color:var(--text-muted);background:var(--bg)}
+.line.learner .say{grid-column:1;grid-row:1;justify-self:end;background:var(--surface)}
+.line .say pre{margin-top:0}
+.stage{font-size:var(--fs-small);color:var(--text-muted);font-style:italic;text-align:center;text-wrap:balance}
+:lang(ja) .stage{font-style:normal} /* DADS: no italics in Japanese */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- ending ---------- */
+.summary{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:8px}
+.summary .label{color:var(--accent)}
+.summary ol,.summary ul{margin:0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-small)}
+.pager a{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.pager a span{font-size:var(--fs-caption);color:var(--text-muted)}
+.pager a b{text-decoration:underline;text-underline-offset:.2em}
+.pager .next{margin-left:auto;text-align:right}
+.fine{font-size:var(--fs-caption);color:var(--text-subtle);line-height:1.7}
+
+@media (min-width:768px){
+  :root{--fs-h3:1.375rem;--fs-h2:2rem;--fs-h1:2.8125rem}
+}
+@media (max-width:480px){
+  :root{--fs-body:1rem;--fs-lead:1.0625rem;--section-gap:48px}
+  .aside{padding:16px}
+  td.key{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page acc-1">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="arw-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-acc"/></marker>
+  </defs>
+</svg>
+<header class="page-head">
+  <p class="kicker"><b>コンピュータと会社の「なぜ」</b><span>出典・参考資料</span></p>
+  <h1>PS5が6年前より4万円高い。昔のゲーム機は安くなったのに、なぜ？</h1>
+  <p class="lead">PS5の通常版は、発売時の税込約5万5千円から約9万8千円になりました。<br>昔のゲーム機は待てば安くなったのに、PS5はなぜ高くなったのでしょうか。</p>
+  <p class="lead">次に読む資料: PS5などの価格改定（ソニー・インタラクティブエンタテインメント、2026年3月27日）の、新しい価格と改定の理由 <a href="https://blog.ja.playstation.com/2026/03/27/20260327-ps5-price-update-o/">https://blog.ja.playstation.com/2026/03/27/20260327-ps5-price-update-o/</a></p>
+  <p class="lead">この動画は公開資料をもとに会社の事業を解説するもので、投資の勧誘や助言ではありません。</p>
+  <p class="meta"><span>資料 58 件</span><!-- video-link --></p>
+</header>
+
+<div class="flow">
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="no">01</span>参考にした資料</h2>
+    <p>動画の語りが述べた事実は、次の資料から取りました。</p>
+    <ol>
+      <li><a href="https://blog.ja.playstation.com/2020/09/17/20200917-ps5/">PS5 発売日と価格（ソニー・インタラクティブエンタテインメント、2020年9月17日）</a></li>
+      <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm">消費税の税率（国税庁 タックスアンサー No.6303）</a></li>
+      <li><a href="https://www.playstation.com/ja-jp/ps5/buy-now/ps5/">PS5 購入ページ・通常版（ソニー・インタラクティブエンタテインメント、2026年12月23日確認）</a></li>
+      <li><a href="https://blog.ja.playstation.com/2026/03/27/20260327-ps5-price-update-o/">PS5などの価格改定（ソニー・インタラクティブエンタテインメント、2026年3月27日）</a></li>
+      <li><a href="https://blog.ja.playstation.com/2024/08/27/20240827-ps5/">国内におけるPS5の価格改定（ソニー・インタラクティブエンタテインメント、2024年8月27日）</a></li>
+      <li><a href="https://blog.ja.playstation.com/2023/10/11/20231011-ps5/">新しいPS5の発表（ソニー・インタラクティブエンタテインメント、2023年10月11日）</a></li>
+      <li><a href="https://blog.ja.playstation.com/2022/08/25/20220825-ps5/">PS5の希望小売価格改定（ソニー・インタラクティブエンタテインメント、2022年8月25日）</a></li>
+      <li><a href="https://blog.playstation.com/2020/09/16/playstation-5-launches-in-november-starting-at-399-for-ps5-digital-edition-and-499-for-ps5-with-ultra-hd-blu-ray-disc-drive/">PlayStation 5 launches in November（Sony Interactive Entertainment、2020年9月16日）</a></li>
+      <li><a href="https://blog.playstation.com/2022/08/25/ps5-price-to-increase-in-select-markets-due-to-global-economic-environment-including-high-inflation-rates/">PS5 price to increase in select markets（Sony Interactive Entertainment、2022年8月25日）</a></li>
+      <li><a href="https://web.archive.org/web/20240911004523/https://direct.playstation.com/en-us/buy-consoles/playstation5-console-model-group-slim">PlayStation Direct 米国の通常版の購入ページ（2024年9月11日の保存版）</a></li>
+      <li><a href="https://blog.playstation.com/2025/08/20/playstation-5-price-changes-in-the-u-s/">PlayStation 5 price changes in the U.S.（Sony Interactive Entertainment、2025年8月20日）</a></li>
+      <li><a href="https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/">New price changes for PS5, PS5 Pro and PlayStation Portal（Sony Interactive Entertainment、2026年3月27日）</a></li>
+      <li><a href="https://www.stat-search.boj.or.jp/ssi/mtshtml/fm08_m_1.html">東京市場 ドル・円 スポット 17時時点/月中平均（日本銀行 時系列統計データ）</a></li>
+      <li><a href="https://blog.ja.playstation.com/2025/11/12/20251112-ps5/">PS5 日本語専用モデル（ソニー・インタラクティブエンタテインメント、2025年11月12日）</a></li>
+      <li><a href="https://manuals.playstation.net/document/pdf/CFI-1000A-1.0_2.pdf">PS5 CFI-1000A 取扱説明書（ソニー・インタラクティブエンタテインメント、2020年）</a></li>
+      <li><a href="https://manuals.playstation.net/document/pdf/CFI-2000AB_7.0_2.pdf">PS5 CFI-2000 取扱説明書（ソニー・インタラクティブエンタテインメント、2023年）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/990913_5.pdf">プレイステーション 2 価格と発売日（ソニー・コンピュータエンタテインメント、1999年9月13日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/010628.pdf">PS2 価格改定（ソニー・コンピュータエンタテインメント、2001年6月28日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/011126a.pdf">PS2 希望小売価格の値下げ（ソニー・コンピュータエンタテインメント、2001年11月26日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/020514a.pdf">PS2 オープン価格への改定（ソニー・コンピュータエンタテインメント、2002年5月14日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/030414.pdf">新型PS2 SCPH-50000（ソニー・コンピュータエンタテインメント、2003年4月14日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/031104a.pdf">PS2 希望小売価格引下げ（ソニー・コンピュータエンタテインメント、2003年11月4日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/060905a.pdf">PS2 新価格（ソニー・コンピュータエンタテインメント、2006年9月5日）</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0000313838/000119312503044213/d20f.htm">Form 20-F 2003年3月期（ソニー、米国証券取引委員会への提出書類）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/990302_3.pdf">Emotion Engineの仕様（ソニー・コンピュータエンタテインメント・東芝、1999年3月2日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/990302_2.pdf">Graphics Synthesizerの仕様（ソニー・コンピュータエンタテインメント、1999年3月2日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/000601.pdf">PS2用LSIの量産（ソニー・コンピュータエンタテインメント、2000年6月1日）</a></li>
+      <li><a href="https://sonyinteractive.com/en/press-releases/2003/emotionengine-and-graphics-synthesizer-used-in-the-core-of-playstation-become-one-chip/">EmotionEngine and Graphics Synthesizer become one chip（Sony Computer Entertainment、2003年4月21日）</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/313838/000095012310061435/k02298e20vf.htm">Form 20-F 2010年3月期（ソニー、米国証券取引委員会への提出書類）</a></li>
+      <li><a href="https://news.xbox.com/en-us/2026/06/25/xbox-console-price-update/">Xbox console price update（Microsoft、2026年6月25日）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/060922.pdf">PS3 20GBの価格設定（ソニー・コンピュータエンタテインメント、2006年9月22日）</a></li>
+      <li><a href="https://sonyinteractive.com/jp/press-releases/2007/071009a/">PS3の新価格と新型（ソニー・コンピュータエンタテインメント、2007年10月9日）</a></li>
+      <li><a href="https://sonyinteractive.com/jp/press-releases/2009/090819a/">新型PS3 CECH-2000A（ソニー・コンピュータエンタテインメント、2009年8月19日）</a></li>
+      <li><a href="https://sonyinteractive.com/jp/press-releases/2011/110817b/">PS3の新価格（ソニー・コンピュータエンタテインメント、2011年8月17日）</a></li>
+      <li><a href="https://www.itmedia.co.jp/news/articles/2402/14/news160.html">PS5の値下げが難しい理由（ITmedia NEWS、2024年2月14日）</a></li>
+      <li><a href="https://www.watch.impress.co.jp/docs/series/nishida/1569693.html">値下げが難しいPS5、他社にゲーム供給するMS（Impress Watch、2024年2月19日）</a></li>
+      <li><a href="https://gamebiz.jp/news/381800">ソニーの2024年2月の決算説明（gamebiz、2024年2月15日）</a></li>
+      <li><a href="https://newswitch.jp/p/40488">ソニーの2024年2月の決算説明（ニュースイッチ、2024年2月16日）</a></li>
+      <li><a href="https://hc32.hotchips.org/assets/program/conference/day1/HotChips2020_GPU_Microsoft_Jeff_Andrews_v2.pdf">Xbox Series X System Architecture（Microsoft、Hot Chips 2020、7・9ページ）</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/313838/000110465926057456/tm2613222d2_6k.htm">Form 6-K 2025年度の決算説明（ソニーグループ、2026年5月8日）</a></li>
+      <li><a href="https://www.nintendo.co.jp/corporate/release/2017/170113.html">Nintendo Switchの発売日と価格（任天堂、2017年1月13日）</a></li>
+      <li><a href="https://www.nintendo.co.jp/corporate/release/2026/260508.html">本体等の価格改定（任天堂、2026年5月8日）</a></li>
+      <li><a href="https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/">New look for PS5 console this holiday season（Sony Interactive Entertainment、2023年10月10日）</a></li>
+      <li><a href="https://blog.playstation.com/2025/04/13/ps5-price-to-rise-in-europe-australia-and-new-zealand/">PS5 price to rise in Europe, Australia and New Zealand（Sony Interactive Entertainment、2025年4月13日）</a></li>
+      <li><a href="https://www.playstation.com/ja-jp/ps5/buy-now/ps5-digital-edition-Japanese-only/">PS5 日本語専用モデル 購入ページ（ソニー・インタラクティブエンタテインメント、2026年12月23日確認）</a></li>
+      <li><a href="https://www.playstation.com/ja-jp/ps5/buy-now/ps5-digital-edition/">PS5 デジタル・エディション 購入ページ（ソニー・インタラクティブエンタテインメント、2026年12月23日確認）</a></li>
+      <li><a href="https://www.cbsnews.com/news/ps5-price-increase-sony">PlayStation 5 prices to rise in the U.S.（CBS News、2025年8月20日）</a></li>
+      <li><a href="https://www.tomshardware.com/video-games/console-gaming/sony-hikes-ps5-prices-by-usd50-starting-tomorrow-sony-adds-up-to-10-percent-to-the-price-of-every-model-from-august-21">Sony hikes PS5 prices by $50（Tom's Hardware、2025年8月20日）</a></li>
+      <li><a href="https://www.engadget.com/gaming/playstation/sony-hikes-the-playstation-5-price-in-japan-by-19-percent-160557944.html">Sony hikes the PlayStation 5 price in Japan by 19 percent（Engadget、2024年8月27日）</a></li>
+      <li><a href="https://gigazine.net/gsc_news/en/20240828-ps5-price-hike">PS5の値上げの記事（GIGAZINE 英語版、2024年8月28日）</a></li>
+      <li><a href="https://web.archive.org/web/20250113142551/https://direct.playstation.com/en-us/buy-consoles/playstation5-console-model-group-slim">PlayStation Direct 米国の通常版の購入ページ（2025年1月13日の保存版）</a></li>
+      <li><a href="https://web.archive.org/web/20250403160045/https://direct.playstation.com/en-us/buy-consoles/playstation5-console-model-group-slim">PlayStation Direct 米国の通常版の購入ページ（2025年4月3日の保存版）</a></li>
+      <li><a href="https://web.archive.org/web/20250707201123/https://direct.playstation.com/en-us/buy-consoles/playstation5-console-model-group-slim">PlayStation Direct 米国の通常版の購入ページ（2025年7月7日の保存版）</a></li>
+      <li><a href="https://web.archive.org/web/20250814055444/https://direct.playstation.com/en-us/buy-consoles/playstation5-console-model-group-slim">PlayStation Direct 米国の通常版の購入ページ（2025年8月14日の保存版）</a></li>
+      <li><a href="https://sonyinteractive.com/uploads/sites/5/2023/02/040921a.pdf">PS2 薄型 SCPH-70000（ソニー・コンピュータエンタテインメント、2004年9月21日）</a></li>
+      <li><a href="https://sonyinteractive.com/jp/press-releases/2013/130909a/">PS4の価格と発売日（ソニー・コンピュータエンタテインメントジャパンアジア、2013年9月9日）</a></li>
+      <li><a href="https://sonyinteractive.com/jp/press-releases/2016/160908b/">新型PS4（ソニー・インタラクティブエンタテインメント、2016年9月8日）</a></li>
+      <li><a href="https://www.businessinsider.jp/article/2605-sony-fy2025-earnings-strategy/">ソニーの2025年度の決算（Business Insider Japan、2026年5月11日）</a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="no">02</span>クレジット</h2>
+    <ul>
+      <li>音声: VOICEPEAK 男性2</li>
+      <li>イメージ: Codex（写真と地図のほかの絵は、場面を説明するためのイメージです）</li>
+      <li>図: PS5 発売日と価格（ソニー・インタラクティブエンタテインメント、2020年9月17日）をもとにした自作図 <a href="https://blog.ja.playstation.com/2020/09/17/20200917-ps5/">https://blog.ja.playstation.com/2020/09/17/20200917-ps5/</a></li>
+      <li>図: PS5 購入ページ（ソニー・インタラクティブエンタテインメント、2026年12月23日確認）をもとにした自作図 <a href="https://www.playstation.com/ja-jp/ps5/buy-now/ps5/">https://www.playstation.com/ja-jp/ps5/buy-now/ps5/</a></li>
+      <li>図: PS5などの価格改定（ソニー・インタラクティブエンタテインメント、2026年3月27日）ほかPS5の価格の公表をもとにした自作図 <a href="https://blog.ja.playstation.com/2026/03/27/20260327-ps5-price-update-o/">https://blog.ja.playstation.com/2026/03/27/20260327-ps5-price-update-o/</a></li>
+      <li>図: PS2 新価格（ソニー・コンピュータエンタテインメント、2006年9月5日）ほかPS2の価格の公表をもとにした自作図 <a href="https://sonyinteractive.com/uploads/sites/5/2023/02/060905a.pdf">https://sonyinteractive.com/uploads/sites/5/2023/02/060905a.pdf</a></li>
+      <li>図: 国内におけるPS5の価格改定（ソニー・インタラクティブエンタテインメント、2024年8月27日）をもとにした自作図 <a href="https://blog.ja.playstation.com/2024/08/27/20240827-ps5/">https://blog.ja.playstation.com/2024/08/27/20240827-ps5/</a></li>
+      <li>図: PlayStation Direct 米国の購入ページ（2024年9月11日の保存版）をもとにした自作図 <a href="https://web.archive.org/web/20240911004523/https://direct.playstation.com/en-us/buy-consoles/playstation5-console-model-group-slim">https://web.archive.org/web/20240911004523/https://direct.playstation.com/en-us/buy-consoles/playstation5-console-model-group-slim</a></li>
+      <li>図: 東京市場 ドル・円 スポット 17時時点/月中平均（日本銀行 時系列統計データ）の数値をもとにした自作図 <a href="https://www.stat-search.boj.or.jp/ssi/mtshtml/fm08_m_1.html">https://www.stat-search.boj.or.jp/ssi/mtshtml/fm08_m_1.html</a></li>
+      <li>図: PS5の希望小売価格改定（ソニー・インタラクティブエンタテインメント、2022年8月25日）をもとにした自作図 <a href="https://blog.ja.playstation.com/2022/08/25/20220825-ps5/">https://blog.ja.playstation.com/2022/08/25/20220825-ps5/</a></li>
+      <li>図: PlayStation 5 price changes in the U.S.（Sony Interactive Entertainment、2025年8月20日）をもとにした自作図 <a href="https://blog.playstation.com/2025/08/20/playstation-5-price-changes-in-the-u-s/">https://blog.playstation.com/2025/08/20/playstation-5-price-changes-in-the-u-s/</a></li>
+      <li>図: New price changes for PS5, PS5 Pro and PlayStation Portal（Sony Interactive Entertainment、2026年3月27日）をもとにした自作図 <a href="https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/">https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/</a></li>
+      <li>イメージ: 自作の合成（図と、生成AIの線画）（写真と地図のほかの絵は、場面を説明するためのイメージです）</li>
+      <li>図: プレイステーション 2 価格と発売日（ソニー・コンピュータエンタテインメント、1999年9月13日）をもとにした自作図 <a href="https://sonyinteractive.com/uploads/sites/5/2023/02/990913_5.pdf">https://sonyinteractive.com/uploads/sites/5/2023/02/990913_5.pdf</a></li>
+      <li>図: PS2 希望小売価格引下げ（ソニー・コンピュータエンタテインメント、2003年11月4日）ほかPS2の価格の公表をもとにした自作図 <a href="https://sonyinteractive.com/uploads/sites/5/2023/02/031104a.pdf">https://sonyinteractive.com/uploads/sites/5/2023/02/031104a.pdf</a></li>
+      <li>図: PS2用LSIの量産（ソニー・コンピュータエンタテインメント、2000年6月1日）をもとにした自作図 <a href="https://sonyinteractive.com/uploads/sites/5/2023/02/000601.pdf">https://sonyinteractive.com/uploads/sites/5/2023/02/000601.pdf</a></li>
+      <li>図: EmotionEngine and Graphics Synthesizer become one chip（Sony Computer Entertainment、2003年4月21日）をもとにした自作図 <a href="https://sonyinteractive.com/en/press-releases/2003/emotionengine-and-graphics-synthesizer-used-in-the-core-of-playstation-become-one-chip/">https://sonyinteractive.com/en/press-releases/2003/emotionengine-and-graphics-synthesizer-used-in-the-core-of-playstation-become-one-chip/</a></li>
+      <li>イメージ: 自作（写真と地図のほかの絵は、場面を説明するためのイメージです）</li>
+      <li>図: Emotion Engineの仕様（ソニー・コンピュータエンタテインメント・東芝、1999年3月2日）をもとにした自作図 <a href="https://sonyinteractive.com/uploads/sites/5/2023/02/990302_3.pdf">https://sonyinteractive.com/uploads/sites/5/2023/02/990302_3.pdf</a></li>
+      <li>図: Graphics Synthesizerの仕様（ソニー・コンピュータエンタテインメント、1999年3月2日）をもとにした自作図 <a href="https://sonyinteractive.com/uploads/sites/5/2023/02/990302_2.pdf">https://sonyinteractive.com/uploads/sites/5/2023/02/990302_2.pdf</a></li>
+      <li>図: Form 20-F 2010年3月期（ソニー、米国証券取引委員会への提出書類）をもとにした自作図 <a href="https://www.sec.gov/Archives/edgar/data/313838/000095012310061435/k02298e20vf.htm">https://www.sec.gov/Archives/edgar/data/313838/000095012310061435/k02298e20vf.htm</a></li>
+      <li>図: PS3 20GBの価格設定（ソニー・コンピュータエンタテインメント、2006年9月22日）をもとにした自作図 <a href="https://sonyinteractive.com/uploads/sites/5/2023/02/060922.pdf">https://sonyinteractive.com/uploads/sites/5/2023/02/060922.pdf</a></li>
+      <li>図: PS3の新価格（ソニー・コンピュータエンタテインメント、2011年8月17日）ほかPS3の価格の公表をもとにした自作図 <a href="https://sonyinteractive.com/jp/press-releases/2011/110817b/">https://sonyinteractive.com/jp/press-releases/2011/110817b/</a></li>
+      <li>図: PS5の値下げが難しい理由（ITmedia NEWS、2024年2月14日）をもとにした自作図 <a href="https://www.itmedia.co.jp/news/articles/2402/14/news160.html">https://www.itmedia.co.jp/news/articles/2402/14/news160.html</a></li>
+      <li>図: Xbox Series X System Architecture（Microsoft、Hot Chips 2020）の数値をもとにした自作図 <a href="https://hc32.hotchips.org/assets/program/conference/day1/HotChips2020_GPU_Microsoft_Jeff_Andrews_v2.pdf">https://hc32.hotchips.org/assets/program/conference/day1/HotChips2020_GPU_Microsoft_Jeff_Andrews_v2.pdf</a></li>
+      <li>図: Xbox Series X System Architecture（Microsoft、Hot Chips 2020）をもとにした自作図 <a href="https://hc32.hotchips.org/assets/program/conference/day1/HotChips2020_GPU_Microsoft_Jeff_Andrews_v2.pdf">https://hc32.hotchips.org/assets/program/conference/day1/HotChips2020_GPU_Microsoft_Jeff_Andrews_v2.pdf</a></li>
+      <li>図: 新しいPS5の発表（ソニー・インタラクティブエンタテインメント、2023年10月11日）をもとにした自作図 <a href="https://blog.ja.playstation.com/2023/10/11/20231011-ps5/">https://blog.ja.playstation.com/2023/10/11/20231011-ps5/</a></li>
+      <li>図: 本体等の価格改定（任天堂、2026年5月8日）をもとにした自作図 <a href="https://www.nintendo.co.jp/corporate/release/2026/260508.html">https://www.nintendo.co.jp/corporate/release/2026/260508.html</a></li>
+      <li>図: Form 20-F 2003年3月期（ソニー、米国証券取引委員会への提出書類）をもとにした自作図 <a href="https://www.sec.gov/Archives/edgar/data/0000313838/000119312503044213/d20f.htm">https://www.sec.gov/Archives/edgar/data/0000313838/000119312503044213/d20f.htm</a></li>
+    </ul>
+  </section>
+
+  <p class="fine">資料の内容は、それぞれの公開元のページで確かめられます。リンク先が変わったときは、このページを直します。</p>
+</div>
+</div>
+</body>
+</html>
